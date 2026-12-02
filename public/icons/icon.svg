@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="بالدور">
+  <rect width="512" height="512" fill="#000A25"/>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="18" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <circle cx="211" cy="177" r="45" fill="none" stroke="#6EFA9A" stroke-width="7" filter="url(#glow)"/>
+  <circle cx="211" cy="177" r="30" fill="#6EFA9A" filter="url(#glow)"/>
+  <circle cx="211" cy="177" r="15" fill="#D9F8F3"/>
+  <circle cx="211" cy="266" r="39" fill="#11B7AD"/>
+  <circle cx="211" cy="355" r="35" fill="#0A5557"/>
+  <rect x="291" y="143" width="8" height="226" rx="4" fill="#D9F8F3"/>
+</svg>

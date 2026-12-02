@@ -1,0 +1,14 @@
+{
+  "name": "بالدور · BALDOUR",
+  "short_name": "بالدور",
+  "description": "متابعة طلبات المطاعم وإشعار العملاء فور الجاهزية",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000A25",
+  "theme_color": "#000A25",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
