@@ -332,6 +332,34 @@ export function BaldourMarketing({ plans }: { plans: Plan[] }) {
         </div>
       </section>
 
+      <section className="border-b border-[var(--brand-line)] bg-[var(--brand-bg)]" id="brand-assets" aria-labelledby="brand-assets-title">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+          <div className="max-w-[650px]">
+            <p className="natural-eyebrow">الهوية المرسلة</p>
+            <h2 id="brand-assets-title" className="mt-4 font-display text-3xl font-bold leading-[1.45] sm:text-4xl">
+              الصور الأصلية للمشروع، داخل العرض الآن.
+            </h2>
+            <p className="mt-4 text-base leading-8 text-[var(--brand-ink-soft)]">
+              لوحة المنتج، ولوحة الشعار، وبطاقات التعريف بالخدمة — مضافة كما وردت في مرجع الهوية.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <figure className="brand-board sm:col-span-2 lg:col-span-1">
+              <img src="/brand/baldour-product-board.jpg" alt="لوحة عرض منصة بالدور على الموقع والجوال ولوحة التحكم" loading="lazy" />
+              <figcaption>عرض المنتج والشاشات</figcaption>
+            </figure>
+            <figure className="brand-board">
+              <img src="/brand/baldour-logo-board.jpg" alt="شعار بالدور على الخلفية الكحلية" loading="lazy" />
+              <figcaption>لوحة الشعار</figcaption>
+            </figure>
+            <figure className="brand-board">
+              <img src="/brand/baldour-social-board.jpg" alt="بطاقات تعريفية بخدمة بالدور وخطواتها وتكامل نقاط البيع" loading="lazy" />
+              <figcaption>بطاقات التعريف بالخدمة</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-[var(--brand-line)] bg-[var(--brand-surface)]" id="pricing" aria-labelledby="pricing-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">

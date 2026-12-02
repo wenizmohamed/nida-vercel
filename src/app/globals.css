@@ -387,3 +387,28 @@ body {
     transform: translateX(-50%);
   }
 }
+
+
+.brand-board {
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--brand-surface);
+}
+.brand-board img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.3s ease-out;
+}
+.brand-board:hover img {
+  transform: scale(1.012);
+}
+.brand-board figcaption {
+  border-top: 1px solid var(--brand-line);
+  padding: 12px 14px;
+  color: var(--brand-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
