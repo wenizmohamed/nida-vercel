@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       domain:
-        description: "Production domain for Associated Domains (e.g. baldour.example.com)"
+        description: "Production domain for Associated Domains"
         required: true
-        default: "baldour.example.com"
+        default: "baldour.com"
 
 jobs:
   build_and_upload:
     runs-on: macos-14
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,6 +24,8 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           BALDOUR_DOMAIN: ${{ github.event.inputs.domain }}
         run: |
+          test -n "$APPLE_TEAM_ID"
+          test -n "$BALDOUR_DOMAIN"
           cd ios && xcodegen generate
 
       - name: Archive & Export IPA via App Store Connect API Key (.p8)
@@ -33,7 +36,8 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_API_PRIVATE_KEY_P8 }}
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
-          echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          chmod 600 ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
           xcodebuild archive \
             -project ios/BaldourIOS.xcodeproj \
             -scheme BaldourApp \
