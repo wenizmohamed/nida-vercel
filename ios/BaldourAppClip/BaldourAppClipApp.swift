@@ -22,21 +22,34 @@ struct BaldourAppClipApp: App {
 
 struct PublicOrderResponse: Decodable {
     struct OrderInfo: Decodable {
-        let id: String
-        let orderNumber: String
+        let publicCode: String
+        let displayNumber: String
         let status: String
         let ringCount: Int
         let receiptUrl: String?
-    }
-    struct RestaurantInfo: Decodable {
-        let nameAr: String
-        let nameEn: String
+        let restaurantSlug: String
+        let restaurantName: String
+        let restaurantNameEn: String
         let logoUrl: String
         let accentColor: String
-        let googleReviewUrl: String
+        let mapsReviewUrl: String
+
+        enum CodingKeys: String, CodingKey {
+            case publicCode = "public_code"
+            case displayNumber = "display_number"
+            case status
+            case ringCount = "ring_count"
+            case receiptUrl = "receipt_url"
+            case restaurantSlug = "restaurant_slug"
+            case restaurantName = "restaurant_name"
+            case restaurantNameEn = "restaurant_name_en"
+            case logoUrl = "logo_url"
+            case accentColor = "accent_color"
+            case mapsReviewUrl = "maps_review_url"
+        }
     }
+    let ok: Bool
     let order: OrderInfo
-    let restaurant: RestaurantInfo
 }
 
 @MainActor
@@ -69,8 +82,13 @@ final class AppClipOrderViewModel: ObservableObject {
 
     func fetchAndStartLiveActivity() async {
         guard !qrToken.isEmpty, !baseURL.isEmpty,
-              let endpoint = URL(string: "\(baseURL)/api/orders/public/\(qrToken)") else {
+              var components = URLComponents(string: baseURL + "/api/order") else {
             errorMessage = "افتح التطبيق عبر رمز QR الخاص بالطلب"
+            return
+        }
+        components.queryItems = [URLQueryItem(name: "code", value: qrToken)]
+        guard let endpoint = components.url else {
+            errorMessage = "رمز الطلب غير صالح أو منتهي الصلاحية"
             return
         }
 
@@ -81,13 +99,13 @@ final class AppClipOrderViewModel: ObservableObject {
                 return
             }
             let decoded = try JSONDecoder().decode(PublicOrderResponse.self, from: data)
-            restaurantName = decoded.restaurant.nameAr
-            orderNumber = decoded.order.orderNumber
+            restaurantName = decoded.order.restaurantName
+            orderNumber = decoded.order.displayNumber
             status = decoded.order.status
-            accentHex = decoded.restaurant.accentColor
+            accentHex = decoded.order.accentColor
             receiptURL = resolveReceiptUrl(decoded.order.receiptUrl)
 
-            let cachedLogoFile = await cacheRestaurantLogo(decoded.restaurant.logoUrl)
+            let cachedLogoFile = await cacheRestaurantLogo(decoded.order.logoUrl)
             if let cachedLogoFile {
                 restaurantLogo = BaldourBrandAssets.cachedLogo(fileName: cachedLogoFile)
             }
@@ -136,10 +154,10 @@ final class AppClipOrderViewModel: ObservableObject {
         }
 
         let attributes = BaldourOrderAttributes(
-            orderNumber: payload.order.orderNumber,
-            restaurantNameAr: payload.restaurant.nameAr,
-            restaurantNameEn: payload.restaurant.nameEn,
-            accentHex: payload.restaurant.accentColor,
+            orderNumber: payload.order.displayNumber,
+            restaurantNameAr: payload.order.restaurantName,
+            restaurantNameEn: payload.order.restaurantNameEn,
+            accentHex: payload.order.accentColor,
             logoCacheFile: logoCacheFile
         )
         let initial = BaldourOrderAttributes.ContentState(
@@ -172,11 +190,15 @@ final class AppClipOrderViewModel: ObservableObject {
     }
 
     private static func registerApnsToken(baseURL: String, qrToken: String, token: String) async {
-        guard let url = URL(string: "\(baseURL)/api/devices/live-activity-token") else { return }
+        guard let url = URL(string: "\(baseURL)/api/order") else { return }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let body: [String: String] = ["qrToken": qrToken, "activityPushToken": token]
+        let body: [String: String] = [
+            "action": "register_live_activity",
+            "code": qrToken,
+            "activityPushToken": token
+        ]
         request.httpBody = try? JSONSerialization.data(withJSONObject: body)
         _ = try? await URLSession.shared.data(for: request)
     }
