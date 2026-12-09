@@ -81,7 +81,7 @@ jobs:
             <key>provisioningProfiles</key><dict>
               <key>com.baldour.app</key><string>Baldour App Store</string>
               <key>com.baldour.app.Clip</key><string>Baldour Clip Store</string>
-              <key>com.baldour.app.LiveActivity</key><string>Baldour Live Activity Store</string>
+              <key>com.baldour.app.Clip.LiveActivity</key><string>Baldour Live Activity Store</string>
             </dict>
           </dict></plist>
           EOF
